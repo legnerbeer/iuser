@@ -80,3 +80,23 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+
+  # Uploads the package to PyPI, also only for version tags
+  publish:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: pypi  # must match the environment name on PyPI
+    permissions:
+      id-token: write  # needed for Trusted Publishing, no password required
+
+    steps:
+      - name: Get the package
+        uses: actions/download-artifact@v8
+        with:
+          name: iuser
+          path: dist/
+
+      - name: Upload to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1

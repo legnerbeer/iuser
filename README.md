@@ -25,7 +25,7 @@ The library is **read-only**: it never changes anything on the system.
 ## Installation
 
 ```bash
-pip install git+https://github.com/legnerbeer/iuser.git
+pip install iuser
 ```
 
 ## Configuration
@@ -142,7 +142,7 @@ Build the package locally. The files are stored in the folder `dist`:
 python -m build
 ```
 
-On every push to `main`, [GitHub Actions](.github/workflows/build.yml) runs the tests and builds
+On every push to `main`, [GitHub Actions](https://github.com/legnerbeer/iuser/blob/main/.github/workflows/build.yml) runs the tests and builds
 the package only if all of them pass. The result can be downloaded as the artifact `iuser-package`
 from the workflow run.
 
@@ -157,4 +157,4 @@ The workflow needs these settings under *Settings → Secrets and variables → 
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/legnerbeer/iuser/blob/main/LICENSE)

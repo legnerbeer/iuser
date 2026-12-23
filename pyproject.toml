@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=64"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "iuser"
-version = "0.0.1"
+version = "0.0.2"
 requires-python = ">=3.10"
 dependencies = ["mapepire-python>=2.0,<3", "python-dotenv>=1.0"]
 license = "MIT"
