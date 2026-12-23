@@ -36,7 +36,7 @@ jobs:
           MAPEPIRE_HOST: ${{ secrets.MAPEPIRE_HOST }}
           MAPEPIRE_USER: ${{ secrets.MAPEPIRE_USER }}
           MAPEPIRE_PASSWORD: ${{ secrets.MAPEPIRE_PASSWORD }}
-          MAPEPIRE_IGNORE_UNAUTHORIZED: ${{ vars.MAPEPIRE_IGNORE_UNAUTHORIZED }}
+          MAPEPIRE_IGNORE_UNAUTHORIZED: ${{ secrets.MAPEPIRE_IGNORE_UNAUTHORIZED }}
 
       - name: Build the package
         run: python -m build
