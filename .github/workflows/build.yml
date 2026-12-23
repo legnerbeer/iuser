@@ -55,7 +55,7 @@ jobs:
       - name: Store the package
         uses: actions/upload-artifact@v7
         with:
-          name: iuser-package
+          name: iuser
           path: dist/
           if-no-files-found: error
 
@@ -72,7 +72,7 @@ jobs:
       - name: Get the package
         uses: actions/download-artifact@v8
         with:
-          name: iuser-package
+          name: iuser
           path: dist/
 
       - name: Create the release
