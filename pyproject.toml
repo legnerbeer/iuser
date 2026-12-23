@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iuser"
+version = "0.0.1"
+requires-python = ">=3.10"
+dependencies = ["mapepire-python>=2.0,<3", "python-dotenv>=1.0"]
+license = "MIT"
+license-files = ["LICENSE"]
+description = "Read IBM i user profiles via Mapepire"
+readme = "README.md"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "build>=1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
