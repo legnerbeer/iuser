@@ -91,17 +91,21 @@ for user in users:
 ### Export
 
 ```python
-from iuser import IBMiConnection, load_user, to_json, write_csv
+from iuser import IBMiConnection, load_user, to_json, to_csv, to_markdown
 
 with IBMiConnection() as db:
     user = load_user(db, "MYUSER")
 
 if user is not None:
-    write_csv(user, "user.csv")
+    to_csv(user, "user.csv")
     to_json(user, "user.json")
+    to_markdown(user, "user.md")
+    
 ```
 
-Exported files contain real profile data. Do not commit or share them.
+> **Security:** Exported files contain real profile data. Do not commit or share them.
+
+
 
 ## The `User` object
 
@@ -143,7 +147,7 @@ python -m build
 ```
 
 On every push to `main`, [GitHub Actions](https://github.com/legnerbeer/iuser/blob/main/.github/workflows/build.yml) runs the tests and builds
-the package only if all of them pass. The result can be downloaded as the artifact `iuser-package`
+the package only if all of them pass. The result can be downloaded as the artifact `iuser`
 from the workflow run.
 
 The workflow needs these settings under *Settings → Secrets and variables → Actions*:
